@@ -1,0 +1,42 @@
+[
+  {
+    "id": "prompt-design",
+    "title": "Prompt Design Fundamentals",
+    "category": "Guides",
+    "summary": "Best practices for writing concise, goal oriented prompts for language models.",
+    "content": "Start with a clear objective that describes the behaviour you need from the model. Provide the smallest amount of context required to ground the response while avoiding irrelevant details.\n\nAdd explicit instructions for formatting such as bullet lists or JSON when structure is important. Close with examples whenever the task is ambiguous to show both successful and unsuccessful outcomes.",
+    "tags": ["prompting", "language-models", "best-practices"]
+  },
+  {
+    "id": "evaluation-checklist",
+    "title": "Evaluation Checklist",
+    "category": "Operations",
+    "summary": "A repeatable checklist for validating new codex entries and workflows.",
+    "content": "Record the specific user goal being evaluated. Verify that at least one realistic example is provided and that failure states are identified.\n\nRun automated tests whenever available, then capture a small sample of manual explorations to probe edge cases. Conclude with a summary of open risks and follow-up actions.",
+    "tags": ["quality", "evaluation", "workflow"]
+  },
+  {
+    "id": "api-quickstart",
+    "title": "API Quickstart",
+    "category": "Reference",
+    "summary": "Steps to authenticate and run the first request against the Codex API.",
+    "content": "Generate an API key from the developer dashboard and store it using your platform's secret manager. Install the official SDK or prepare an HTTPS client that can send JSON payloads.\n\nIssue a POST request to the /v1/chat/completions endpoint with the desired model name, prompt, and decoding parameters. Inspect the response object for the assistant message and usage metrics.",
+    "tags": ["api", "reference", "quickstart"]
+  },
+  {
+    "id": "troubleshooting-guide",
+    "title": "Troubleshooting Guide",
+    "category": "Operations",
+    "summary": "Techniques for diagnosing unexpected behaviour in codex backed applications.",
+    "content": "Begin by confirming that upstream services are healthy and that the API key is active. Review recent deployments or configuration changes for possible regressions.\n\nCapture the raw request and response payloads with timestamps to make reproduction easier. Compare the inputs against known-good examples and adjust prompts or decoding parameters incrementally.",
+    "tags": ["support", "operations", "incidents"]
+  },
+  {
+    "id": "style-guide",
+    "title": "Writing Style Guide",
+    "category": "Guides",
+    "summary": "House style rules for codex entries and user-facing documentation.",
+    "content": "Use direct, active voice sentences with concrete verbs. Favour short paragraphs and highlight critical steps with ordered lists.\n\nWhen referencing UI elements mirror the exact casing and labels from the product. Provide links to deeper references instead of duplicating long explanations in multiple locations.",
+    "tags": ["documentation", "style", "guides"]
+  }
+]

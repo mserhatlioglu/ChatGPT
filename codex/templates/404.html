@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Not found · Codex{% endblock %}
+
+{% block content %}
+  <section class="empty-state">
+    <h1>Page not found</h1>
+    <p>The page you were looking for could not be found. It may have been removed or renamed.</p>
+    <p><a class="button" href="{{ url_for('index') }}">Back to the Codex</a></p>
+  </section>
+{% endblock %}
