@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Codex{% if query %} · {{ query }}{% endif %}{% endblock %}
+
+{% block content %}
+  <section class="search-panel">
+    <form method="get" class="search-form">
+      <label for="query">Search</label>
+      <input id="query" type="search" name="q" value="{{ query }}" placeholder="Search entries" autofocus>
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="" {% if not active_category %}selected{% endif %}>All categories</option>
+        {% for category in codex_categories %}
+          <option value="{{ category }}" {% if category == active_category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <p class="results-summary">{{ total }} entries found.</p>
+  </section>
+
+  <section class="entries-grid">
+    {% for entry in entries %}
+      <article class="entry-card">
+        <header>
+          <p class="entry-category">{{ entry.category }}</p>
+          <h2><a href="{{ url_for('entry_detail', identifier=entry.identifier) }}">{{ entry.title }}</a></h2>
+        </header>
+        <p class="entry-summary">{{ entry.summary }}</p>
+        {% if entry.tags %}
+          <ul class="entry-tags">
+            {% for tag in entry.tags %}
+              <li>{{ tag }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </article>
+    {% else %}
+      <p class="empty-state">No entries match your filters. Try a broader search or different category.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

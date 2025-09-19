@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ entry.title }} · Codex{% endblock %}
+
+{% block content %}
+  <nav class="breadcrumb"><a href="{{ url_for('index') }}">← Back to all entries</a></nav>
+  <article class="entry-detail">
+    <header>
+      <p class="entry-category">{{ entry.category }}</p>
+      <h1>{{ entry.title }}</h1>
+      {% if entry.tags %}
+        <ul class="entry-tags">
+          {% for tag in entry.tags %}
+            <li>{{ tag }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </header>
+    <section class="entry-content">
+      {% for paragraph in entry.content.split('\n\n') %}
+        <p>{{ paragraph }}</p>
+      {% endfor %}
+    </section>
+  </article>
+  {% if related_entries %}
+    <section class="related">
+      <h2>Related entries</h2>
+      <ul>
+        {% for related in related_entries %}
+          <li><a href="{{ url_for('entry_detail', identifier=related.identifier) }}">{{ related.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}
